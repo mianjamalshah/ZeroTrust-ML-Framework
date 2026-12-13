@@ -1,0 +1,61 @@
+{
+  "dataset_used": "NSL-KDD (Official Train+ / Test+)",
+  "kdd99_quality_audit": {
+    "kdd99_raw_rows": 494021,
+    "conflicting_label_rows_removed": 2,
+    "duplicate_rows_removed": 348438,
+    "kdd99_clean_unique_rows": 145583
+  },
+  "selected_best_binary_model": "XGBoost",
+  "models": {
+    "RandomForest": {
+      "train_time_sec": 13.004,
+      "avg_inference_latency_ms": 0.0136,
+      "binary_metrics": {
+        "accuracy": 0.7716,
+        "precision": 0.9682,
+        "recall": 0.619,
+        "f1_score": 0.7552,
+        "roc_auc": 0.9667,
+        "false_positive_rate": 0.0269,
+        "false_negative_rate": 0.381,
+        "confusion_matrix": {
+          "tn": 9450,
+          "fp": 261,
+          "fn": 4889,
+          "tp": 7944
+        }
+      }
+    },
+    "XGBoost": {
+      "train_time_sec": 2.687,
+      "avg_inference_latency_ms": 0.0022,
+      "binary_metrics": {
+        "accuracy": 0.7884,
+        "precision": 0.9688,
+        "recall": 0.6491,
+        "f1_score": 0.7774,
+        "roc_auc": 0.967,
+        "false_positive_rate": 0.0276,
+        "false_negative_rate": 0.3509,
+        "confusion_matrix": {
+          "tn": 9443,
+          "fp": 268,
+          "fn": 4503,
+          "tp": 8330
+        }
+      }
+    }
+  },
+  "multiclass_threat_classifier": {
+    "classes": [
+      "DoS",
+      "Normal",
+      "Probe",
+      "R2L",
+      "U2R"
+    ],
+    "accuracy": 0.7782,
+    "weighted_f1": 0.7415
+  }
+}

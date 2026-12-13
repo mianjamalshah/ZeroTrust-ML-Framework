@@ -1,0 +1,10 @@
+@"
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.streamlit/
+datasets/kddcup99/
+*.db
+*.sqlite
+"@ | Out-File -FilePath .gitignore -Encoding utf8
