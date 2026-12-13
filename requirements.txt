@@ -1,4 +1,3 @@
-@"
 streamlit
 plotly
 scikit-learn
@@ -8,4 +7,3 @@ pandas
 numpy
 joblib
 matplotlib
-"@ | Out-File -FilePath requirements.txt -Encoding utf8
