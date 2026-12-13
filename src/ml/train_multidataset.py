@@ -89,8 +89,11 @@ def run_phase2_training():
 
     nsl_prep = None
     if os.path.exists("models/preprocessor.joblib"):
-        loaded = joblib.load("models/preprocessor.joblib")
-        nsl_prep = loaded["preprocessor"] if isinstance(loaded, dict) and "preprocessor" in loaded else (loaded if hasattr(loaded, "transform") else None)
+        try:
+            loaded = joblib.load("models/preprocessor.joblib")
+            nsl_prep = loaded["preprocessor"] if isinstance(loaded, dict) and "preprocessor" in loaded else (loaded if hasattr(loaded, "transform") else None)
+        except Exception:
+            nsl_prep = None
 
     if nsl_prep is None:
         cat_cols = ["protocol_type", "service", "flag"]
@@ -158,7 +161,11 @@ class MultiDatasetRiskPredictor:
             run_phase2_training()
         self.dataset_name = dataset_name
         self.algorithm_name = algorithm_name
-        self.bundle = joblib.load(path)
+        try:
+            self.bundle = joblib.load(path)
+        except Exception:
+            run_phase2_training()
+            self.bundle = joblib.load(path)
         self.preprocessor = self.bundle["preprocessor"]
         self.le = self.bundle["label_encoder"]
         self.feat_cols = self.bundle["feature_columns"]
